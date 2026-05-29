@@ -38,14 +38,14 @@ public class WordService {
         result.put("wordGroups", parseJson(word.getWordGroups()));
         result.put("storyTemplate", word.getStoryTemplate());
         result.put("gameConfig", word.getGameConfig());
-        result.put("state", Map.of(
-                "status", state.getStatus(),
-                "learnScore", state.getLearnScore(),
-                "useScore", state.getUseScore(),
-                "playScore", state.getPlayScore(),
-                "lastPracticedAt", state.getLastPracticedAt(),
-                "practiceCount", state.getPracticeCount()
-        ));
+        Map<String, Object> stateMap = new HashMap<>();
+        stateMap.put("status", state.getStatus());
+        stateMap.put("learnScore", state.getLearnScore());
+        stateMap.put("useScore", state.getUseScore());
+        stateMap.put("playScore", state.getPlayScore());
+        stateMap.put("lastPracticedAt", state.getLastPracticedAt());
+        stateMap.put("practiceCount", state.getPracticeCount());
+        result.put("state", stateMap);
 
         return result;
     }
@@ -94,13 +94,13 @@ public class WordService {
             entry.put("characterName", word.getCharacterName());
             entry.put("pinyin", word.getPinyin());
             entry.put("gameConfig", word.getGameConfig());
-            entry.put("state", Map.of(
-                    "status", state.getStatus(),
-                    "learnScore", state.getLearnScore(),
-                    "useScore", state.getUseScore(),
-                    "playScore", state.getPlayScore(),
-                    "practiceCount", state.getPracticeCount()
-            ));
+            Map<String, Object> summaryState = new HashMap<>();
+            summaryState.put("status", state.getStatus());
+            summaryState.put("learnScore", state.getLearnScore());
+            summaryState.put("useScore", state.getUseScore());
+            summaryState.put("playScore", state.getPlayScore());
+            summaryState.put("practiceCount", state.getPracticeCount());
+            entry.put("state", summaryState);
             result.add(entry);
         }
         return result;
