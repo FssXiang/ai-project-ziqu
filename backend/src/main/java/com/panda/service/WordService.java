@@ -83,6 +83,29 @@ public class WordService {
         return wordStateRepository.save(state);
     }
 
+    public List<Map<String, Object>> getAllWords() {
+        List<Word> words = wordRepository.findAll();
+        List<Map<String, Object>> result = new ArrayList<>();
+        for (Word word : words) {
+            WordState state = wordStateRepository.findByWordId(word.getId())
+                    .orElseGet(() -> createDefaultState(word.getId()));
+            Map<String, Object> entry = new HashMap<>();
+            entry.put("id", word.getId());
+            entry.put("characterName", word.getCharacterName());
+            entry.put("pinyin", word.getPinyin());
+            entry.put("gameConfig", word.getGameConfig());
+            entry.put("state", Map.of(
+                    "status", state.getStatus(),
+                    "learnScore", state.getLearnScore(),
+                    "useScore", state.getUseScore(),
+                    "playScore", state.getPlayScore(),
+                    "practiceCount", state.getPracticeCount()
+            ));
+            result.add(entry);
+        }
+        return result;
+    }
+
     private Object parseJson(String json) {
         if (json == null || json.isBlank()) return List.of();
         try {

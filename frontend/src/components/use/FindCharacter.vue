@@ -4,7 +4,24 @@
     <div class="find-char__prompt" @click="replayPrompt">
       <span class="find-char__target">{{ targetChar }}</span>在哪里？
     </div>
-    <div class="find-char__scene">
+    <div class="find-char__scene" :class="`find-char__scene--${scene}`">
+      <div class="scene-elements">
+        <template v-if="scene === 'home'">
+          <div class="scene-house"><div class="scene-roof"></div><div class="scene-door"></div></div>
+          <div class="scene-sun"></div>
+          <div class="scene-cloud"></div>
+        </template>
+        <template v-else-if="scene === 'park'">
+          <div class="scene-tree scene-tree--1"><div class="scene-trunk"></div></div>
+          <div class="scene-tree scene-tree--2"><div class="scene-trunk"></div></div>
+          <div class="scene-sun"></div>
+          <div class="scene-grass"></div>
+        </template>
+        <template v-else-if="scene === 'supermarket'">
+          <div class="scene-building"><div class="scene-window" v-for="i in 4" :key="i"></div></div>
+          <div class="scene-cloud"></div>
+        </template>
+      </div>
       <div
         v-for="(char, i) in shuffledChars" :key="i"
         :class="[
@@ -89,7 +106,80 @@ onMounted(() => { setTimeout(() => replayPrompt(), 500) })
   background: rgba(255,255,255,0.8); border-radius: 12px;
 }
 .find-char__target { font-size: 32px; font-weight: bold; color: #FF6B35; }
-.find-char__scene { flex: 1; width: 100%; position: relative; min-height: 240px; }
+.find-char__scene { flex: 1; width: 100%; position: relative; min-height: 240px; overflow: hidden; }
+.scene-elements { position: absolute; inset: 0; pointer-events: none; }
+
+.scene-house {
+  position: absolute; bottom: 30px; left: 20px;
+  width: 60px; height: 50px;
+  background: #FFCC80; border-radius: 4px;
+}
+.scene-roof {
+  position: absolute; top: -25px; left: -8px;
+  width: 0; height: 0;
+  border-left: 38px solid transparent;
+  border-right: 38px solid transparent;
+  border-bottom: 28px solid #E57373;
+}
+.scene-door {
+  position: absolute; bottom: 0; left: 20px;
+  width: 18px; height: 28px;
+  background: #8D6E63; border-radius: 3px 3px 0 0;
+}
+
+.scene-sun {
+  position: absolute; top: 15px; right: 30px;
+  width: 40px; height: 40px;
+  background: #FFD54F; border-radius: 50%;
+  box-shadow: 0 0 16px rgba(255,213,79,0.6);
+}
+
+.scene-cloud {
+  position: absolute; top: 20px; left: 40px;
+  width: 50px; height: 22px;
+  background: rgba(255,255,255,0.7); border-radius: 22px;
+}
+.scene-cloud::after {
+  content: ''; position: absolute;
+  top: -12px; left: 12px;
+  width: 26px; height: 26px;
+  background: rgba(255,255,255,0.7); border-radius: 50%;
+}
+
+.scene-tree {
+  position: absolute; bottom: 30px;
+  width: 50px; height: 50px;
+  background: #81C784; border-radius: 50%;
+}
+.scene-tree--1 { left: 20px; }
+.scene-tree--2 { right: 20px; width: 40px; height: 40px; }
+.scene-trunk {
+  position: absolute; bottom: -20px; left: 50%;
+  transform: translateX(-50%);
+  width: 12px; height: 24px;
+  background: #8D6E63; border-radius: 3px;
+}
+
+.scene-grass {
+  position: absolute; bottom: 0; left: 0; right: 0;
+  height: 18px;
+  background: linear-gradient(to top, #A5D6A7, transparent);
+}
+
+.scene-building {
+  position: absolute; bottom: 20px; left: 50%;
+  transform: translateX(-50%);
+  width: 100px; height: 70px;
+  background: #90CAF9; border-radius: 6px;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px; padding: 10px;
+}
+.scene-window {
+  background: #E3F2FD; border-radius: 3px;
+  border: 2px solid #64B5F6;
+}
+
 .find-char__card {
   position: absolute;
   width: 72px; height: 72px;

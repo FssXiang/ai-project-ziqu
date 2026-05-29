@@ -5,6 +5,7 @@ import com.panda.service.WordService;
 import lombok.RequiredArgsConstructor;
 import org.springframework.web.bind.annotation.*;
 
+import java.util.List;
 import java.util.Map;
 
 @RestController
@@ -14,6 +15,11 @@ import java.util.Map;
 public class WordController {
 
     private final WordService wordService;
+
+    @GetMapping
+    public List<Map<String, Object>> getAllWords() {
+        return wordService.getAllWords();
+    }
 
     @GetMapping("/{id}")
     public Map<String, Object> getWord(@PathVariable Long id) {

@@ -6,6 +6,11 @@ const router = createRouter({
     {
       path: '/',
       name: 'home',
+      component: () => import('../views/HomeView.vue'),
+    },
+    {
+      path: '/learn/:wordId',
+      name: 'learn',
       component: () => import('../views/MicrocycleView.vue'),
     },
   ],

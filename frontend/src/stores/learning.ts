@@ -38,5 +38,7 @@ export const useLearningStore = defineStore('learning', () => {
 
   function reset() { currentStepIndex.value = 0; stars.value = 0 }
 
-  return { currentStepIndex, currentStep, stepName, isLastStep, stars, wordId, nextStep, goToStep, reset }
+  function setWordId(id: number) { wordId.value = id }
+
+  return { currentStepIndex, currentStep, stepName, isLastStep, stars, wordId, nextStep, goToStep, reset, setWordId }
 })

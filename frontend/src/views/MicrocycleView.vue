@@ -79,7 +79,8 @@
 </template>
 
 <script setup lang="ts">
-import { ref, onMounted } from 'vue'
+import { ref, onMounted, watch } from 'vue'
+import { useRoute } from 'vue-router'
 import { useLearningStore } from '../stores/learning'
 import { fetchWord, updateWordState } from '../services/api'
 import GeometricPanda from '../components/GeometricPanda.vue'
@@ -95,6 +96,7 @@ import WhackMole from '../components/play/WhackMole.vue'
 import CardFlip from '../components/play/CardFlip.vue'
 import type { WordDetailResponse } from '../services/api'
 
+const route = useRoute()
 const store = useLearningStore()
 const wordData = ref<WordDetailResponse | null>(null)
 const loading = ref(true)
@@ -135,7 +137,15 @@ function advance() {
 
 function restart() { store.reset() }
 
-onMounted(() => { loadWord() })
+function initFromRoute() {
+  store.setWordId(Number(route.params.wordId))
+  store.reset()
+  loadWord()
+}
+
+onMounted(() => { initFromRoute() })
+
+watch(() => route.params.wordId, () => { initFromRoute() })
 </script>
 
 <style scoped>

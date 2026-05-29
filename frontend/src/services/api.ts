@@ -45,3 +45,21 @@ export function updateWordState(
     body: JSON.stringify(updates),
   })
 }
+
+export interface WordSummaryResponse {
+  id: number
+  characterName: string
+  pinyin: string
+  gameConfig: string
+  state: {
+    status: string
+    learnScore: number
+    useScore: number
+    playScore: number
+    practiceCount: number
+  }
+}
+
+export function fetchAllWords(): Promise<WordSummaryResponse[]> {
+  return request<WordSummaryResponse[]>('/words')
+}
